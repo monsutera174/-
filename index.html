@@ -1,0 +1,286 @@
+{\rtf1\ansi\ansicpg932\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ja">\
+<head>\
+  <meta charset="UTF-8">\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+  <title>ALPHA TRADERS ACADEMY</title>\
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>\
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\
+  <style>\
+    body \{\
+      background-color: #030712;\
+      color: #f3f4f6;\
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;\
+    \}\
+    .glass-panel \{\
+      background: rgba(17, 24, 39, 0.7);\
+      backdrop-filter: blur(16px);\
+      border: 1px solid rgba(255, 255, 255, 0.03);\
+    \}\
+    .glow-text \{\
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);\
+    \}\
+    .gradient-border \{\
+      position: relative;\
+    \}\
+    .gradient-border::after \{\
+      content: ''; position: absolute; inset: 0; rounded: inherit;\
+      padding: 1px; background: linear-gradient(135deg, #38bdf8, #a855f7);\
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);\
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;\
+    \}\
+    .sidebar-item.active \{\
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, rgba(168, 85, 247, 0.02) 100%);\
+      border-left: 4px solid #38bdf8;\
+      color: #38bdf8;\
+    \}\
+    /* \uc0\u12473 \u12512 \u12540 \u12474 \u12394 \u12501 \u12455 \u12540 \u12489 \u12452 \u12531  */\
+    .fade-in \{ animation: fadeIn 0.3s ease-out forwards; \}\
+    @keyframes fadeIn \{ from \{ opacity: 0; transform: translateY(4px); \} to \{ opacity: 1; transform: translateY(0); \} \}\
+  </style>\
+</head>\
+<body class="h-screen flex overflow-hidden">\
+\
+  <aside class="w-80 bg-[#090d16] border-r border-gray-900 flex flex-col justify-between z-20 shrink-0">\
+    <div>\
+      <div class="p-6 border-b border-gray-950">\
+        <div class="flex items-center space-x-3">\
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-sky-500 to-purple-600 flex items-center justify-center shadow-lg shadow-sky-500/20">\
+            <i class="fa-solid fa-chart-line text-white text-sm"></i>\
+          </div>\
+          <div>\
+            <h1 class="text-md font-black tracking-widest text-white glow-text">ALPHA ACADEMY</h1>\
+            <p class="text-[10px] text-gray-500 font-mono tracking-wider uppercase">Institutional Edge</p>\
+          </div>\
+        </div>\
+      </div>\
+      \
+      <nav id="sidebar-menu" class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)] select-none">\
+        </nav>\
+    </div>\
+    <div class="p-4 border-t border-gray-950 text-[10px] font-mono text-gray-600 text-center">\
+      SYSTEM VER. 2026.4.1 // ONLINE\
+    </div>\
+  </aside>\
+\
+  <div class="flex-1 flex flex-col overflow-hidden bg-[#030712]">\
+    \
+    <header class="h-16 border-b border-gray-950 flex items-center justify-between px-8 bg-[#060b13]/60 backdrop-blur-md z-10">\
+      <div id="page-breadcrumbs" class="text-xs font-mono text-gray-400">\
+        DASHBOARD / <span class="text-sky-400 font-bold" id="current-crumb">HOME</span>\
+      </div>\
+      <div class="flex items-center space-x-4">\
+        <div class="text-right">\
+          <p class="text-[11px] font-mono text-gray-500">OPERATOR</p>\
+          <p class="text-xs font-bold text-gray-200">Pinoko (\uc0\u12404 \u12398 \u12371 )</p>\
+        </div>\
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white ring-2 ring-purple-500/20">\
+          P\
+        </div>\
+      </div>\
+    </header>\
+\
+    <main class="flex-1 overflow-y-auto p-8 lg:p-12">\
+      <div class="max-w-4xl mx-auto space-y-8" id="content-area">\
+        </div>\
+    </main>\
+  </div>\
+\
+  <script src="data.js"></script>\
+  <script>\
+    let currentQuizIndex = 0;\
+    let score = 0;\
+\
+    // \uc0\u12450 \u12503 \u12522 \u21021 \u26399 \u21270 \
+    document.addEventListener('DOMContentLoaded', () => \{\
+      renderSidebar();\
+      switchPage('home');\
+    \});\
+\
+    // \uc0\u12469 \u12452 \u12489 \u12496 \u12540 \u12398 \u21205 \u30340 \u29983 \u25104 \
+    function renderSidebar() \{\
+      const menu = document.getElementById('sidebar-menu');\
+      let html = `\
+        <a href="#" onclick="switchPage('home')" id="nav-home" class="sidebar-item flex items-center p-3 text-xs font-mono rounded-lg text-gray-400 hover:bg-gray-900 transition">\
+          <i class="fa-solid fa-layer-group w-6 text-sky-400 text-sm"></i>HOME DASHBOARD\
+        </a>\
+      `;\
+\
+      Object.keys(academyData).forEach(key => \{\
+        const item = academyData[key];\
+        html += `\
+          $\{item.isHeader ? `<div class="text-[10px] font-mono font-bold text-gray-600 uppercase px-3 pt-4 pb-1 tracking-wider">$\{item.title\}</div>` : `\
+            <a href="#" onclick="switchPage('$\{key\}')" id="nav-$\{key\}" class="sidebar-item flex items-center p-3 text-xs font-medium rounded-lg text-gray-300 hover:bg-gray-900 transition">\
+              <i class="$\{item.icon\} w-6 text-sm"></i>$\{item.title\}\
+            </a>\
+          `\}\
+        `;\
+      \});\
+\
+      menu.innerHTML = html;\
+    \}\
+\
+    // \uc0\u12506 \u12540 \u12472 \u20999 \u12426 \u26367 \u12360 \
+    function switchPage(pageId) \{\
+      const area = document.getElementById('content-area');\
+      const crumb = document.getElementById('current-crumb');\
+      \
+      // \uc0\u12450 \u12463 \u12486 \u12451 \u12502 \u12463 \u12521 \u12473 \u12398 \u21046 \u24481 \
+      document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));\
+      const activeNav = document.getElementById(`nav-$\{pageId\}`);\
+      if (activeNav) activeNav.classList.add('active');\
+\
+      if (pageId === 'home') \{\
+        crumb.innerText = 'HOME';\
+        renderHome();\
+        return;\
+      \}\
+\
+      const data = academyData[pageId];\
+      if (!data) return;\
+      crumb.innerText = data.title.toUpperCase();\
+\
+      if (pageId === 'quiz') \{\
+        currentQuizIndex = 0;\
+        score = 0;\
+        renderQuiz();\
+        return;\
+      \}\
+\
+      // \uc0\u36890 \u24120 \u12398 \u12503 \u12525 \u12524 \u12505 \u12523 \u35299 \u35500 \u12506 \u12540 \u12472 \u12398 \u20986 \u21147 \
+      area.innerHTML = `\
+        <div class="fade-in space-y-6">\
+          <div class="flex items-center space-x-3">\
+            <i class="$\{data.icon\} text-2xl text-gray-200"></i>\
+            <h2 class="text-xl font-black text-white tracking-tight">$\{data.title\}</h2>\
+          </div>\
+          \
+          $\{data.imageUrl ? `\
+            <div class="relative rounded-xl overflow-hidden border border-gray-900 bg-gray-950 aspect-[16/9] flex items-center justify-center">\
+              <img src="$\{data.imageUrl\}" alt="$\{data.title\}" class="object-cover w-full h-full opacity-80">\
+            </div>\
+          ` : ''\}\
+\
+          <div class="glass-panel p-6 lg:p-8 rounded-xl border border-gray-900 space-y-6">\
+            $\{data.content\}\
+          </div>\
+        </div>\
+      `;\
+    \}\
+\
+    // \uc0\u12507 \u12540 \u12512 \u30011 \u38754 \u12398 \u20986 \u21147 \
+    function renderHome() \{\
+      const area = document.getElementById('content-area');\
+      area.innerHTML = `\
+        <div class="fade-in space-y-8">\
+          <div class="p-8 rounded-2xl glass-panel relative overflow-hidden gradient-border">\
+            <h2 class="text-2xl font-black tracking-tight text-white mb-2">\uc0\u27231 \u38306 \u25237 \u36039 \u23478 \u12398 \u35023 \u12434 \u12363 \u12367 <span class="text-sky-400">\u12300 \u32118 \u23550 \u30340 \u30456 \u22580 \u35469 \u35672 \u12301 </span>\u12398 \u29554 \u24471 </h2>\
+            <p class="text-xs text-gray-400 leading-relaxed max-w-2xl">\
+              \uc0\u12452 \u12531 \u12472 \u12465 \u12540 \u12479 \u12540 \u12398 \u25968 \u20516 \u12395 \u36362 \u12425 \u12373 \u12428 \u12427 \u19968 \u33324 \u22823 \u34886 \u65288 \u12522 \u12486 \u12540 \u12523 \u12488 \u12524 \u12540 \u12480 \u12540 \u65289 \u12434 \u21330 \u26989 \u12375 \u12289 \u24066 \u22580 \u12398 \u26412 \u36074 \u12391 \u12354 \u12427 \u12300 \u27969 \u21205 \u24615 \u65288 Liquidity\u65289 \u12301 \u12392 \u12300 \u22823 \u21475 \u12398 \u24847 \u22259 \u12301 \u12434 \u35211 \u25244 \u12367 \u12383 \u12417 \u12398 \u36229 \u23455 \u25126 \u22411 \u12487 \u12540 \u12479 \u12505 \u12540 \u12473 \u12391 \u12377 \u12290 \u24038 \u12398 \u12490 \u12499 \u12466 \u12540 \u12471 \u12519 \u12531 \u12363 \u12425 \u21508 \u12514 \u12472 \u12517 \u12540 \u12523 \u12434 \u36984 \u25246 \u12375 \u12289 \u28145 \u28149 \u12394 \u12427 \u30456 \u22580 \u29702 \u35542 \u12434 \u12510 \u12473 \u12479 \u12540 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 \
+            </p>\
+          </div>\
+          \
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">\
+            <div onclick="switchPage('dow')" class="glass-panel p-5 rounded-xl border border-gray-900 hover:border-sky-500/30 cursor-pointer transition">\
+              <i class="fa-solid fa-crown text-amber-400 mb-3 block text-lg"></i>\
+              <h4 class="text-xs font-bold text-white uppercase mb-1">\uc0\u12467 \u12450 \u12539 \u12486 \u12463 \u12491 \u12459 \u12523 \u12510 \u12473 \u12479 \u12540 </h4>\
+              <p class="text-[11px] text-gray-400">\uc0\u12480 \u12454 \u29702 \u35542 \u12289 \u12501 \u12521 \u12463 \u12479 \u12523 \u12289 \u12456 \u12522 \u12458 \u12483 \u12488 \u12394 \u12393 \u30456 \u22580 \u12398 \u39592 \u32068 \u12415 \u12434 \u12511 \u12522 \u21336 \u20301 \u12391 \u35299 \u21078 \u12290 </p>\
+            </div>\
+            <div onclick="switchPage('onchain')" class="glass-panel p-5 rounded-xl border border-gray-900 hover:border-purple-500/30 cursor-pointer transition">\
+              <i class="fa-solid fa-cubes text-orange-400 mb-3 block text-lg"></i>\
+              <h4 class="text-xs font-bold text-white uppercase mb-1">\uc0\u12487 \u12540 \u12479 \u12539 \u12469 \u12452 \u12456 \u12531 \u12473 \u38936 \u22495 </h4>\
+              <p class="text-[11px] text-gray-400">\uc0\u12458 \u12531 \u12481 \u12455 \u12540 \u12531 \u12487 \u12540 \u12479 \u12420 Coinglass\u12398 \u26410 \u27770 \u28168 \u24314 \u29577 \u65288 OI\u65289 \u12363 \u12425 \u12289 \u26412 \u29289 \u12398 \u38656 \u32102 \u12434 \u26292 \u12367 \u12290 </p>\
+            </div>\
+          </div>\
+        </div>\
+      `;\
+    \}\
+\
+    // \uc0\u12463 \u12452 \u12474 \u30011 \u38754 \u12398 \u20986 \u21147 \
+    function renderQuiz() \{\
+      const area = document.getElementById('content-area');\
+      const q = quizData[currentQuizIndex];\
+      \
+      if (!q) \{\
+        // \uc0\u20840 \u21839 \u32066 \u20102 \
+        area.innerHTML = `\
+          <div class="fade-in text-center py-12 glass-panel rounded-xl border border-gray-900 space-y-4">\
+            <i class="fa-solid fa-trophy text-4xl text-yellow-500"></i>\
+            <h3 class="text-lg font-bold text-white">\uc0\u12503 \u12525 \u30331 \u31452 \u38272  100\u21839 \u12511 \u12483 \u12471 \u12519 \u12531 \u23436 \u20102 </h3>\
+            <p class="text-xs text-gray-400">\uc0\u12354 \u12394 \u12383 \u12398 \u26368 \u32066 \u12473 \u12467 \u12450 : <span class="text-sky-400 font-bold text-lg">$\{score\}</span> / $\{quizData.length\}</p>\
+            <button onclick="switchPage('quiz')" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-xs font-bold text-white rounded-lg transition border border-gray-800">\uc0\u20877 \u25361 \u25126 \u12377 \u12427 </button>\
+          </div>\
+        `;\
+        return;\
+      \}\
+\
+      area.innerHTML = `\
+        <div class="fade-in space-y-6">\
+          <div class="flex items-center justify-between border-b border-gray-900 pb-4">\
+            <div class="flex items-center space-x-2">\
+              <i class="fa-solid fa-trophy text-yellow-500 text-lg"></i>\
+              <span class="text-xs font-mono font-bold text-gray-400">QUESTION $\{currentQuizIndex + 1\} / $\{quizData.length\}</span>\
+            </div>\
+            <span class="text-xs font-mono text-gray-500">SCORE: <span class="text-sky-400 font-bold">$\{score\}</span></span>\
+          </div>\
+\
+          <div class="glass-panel p-6 rounded-xl border border-gray-900 space-y-6">\
+            <span class="text-[10px] font-mono px-2 py-1 bg-sky-950 text-sky-400 rounded-full border border-sky-900">$\{q.category\}</span>\
+            <p class="text-sm font-medium text-gray-100 leading-relaxed">$\{q.question\}</p>\
+            \
+            <div class="space-y-2" id="quiz-choices">\
+              $\{q.choices.map((choice, idx) => `\
+                <button onclick="submitAnswer($\{idx\}, this)" class="w-full text-left p-4 rounded-lg bg-[#070c14] border border-gray-900 hover:border-gray-700 hover:bg-gray-900 transition flex items-center justify-between text-xs text-gray-300">\
+                  <span>$\{choice\}</span>\
+                  <i class="fa-regular fa-circle text-gray-600"></i>\
+                </button>\
+              `).join('')\}\
+            </div>\
+\
+            <div id="quiz-feedback" class="hidden p-5 bg-[#051c15] border border-emerald-950 rounded-lg text-xs text-gray-300 space-y-2">\
+              <p class="font-bold text-emerald-400 flex items-center"><i class="fa-solid fa-circle-check mr-2"></i>\uc0\u27231 \u38306 \u25237 \u36039 \u23478 \u12398 \u35222 \u28857 \u65288 \u35299 \u35500 \u65289 </p>\
+              <p class="leading-relaxed text-gray-400">$\{q.explanation\}</p>\
+              <button onclick="nextQuestion()" class="mt-2 px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded text-[11px] transition">\uc0\u27425 \u12408 \u36914 \u12416  <i class="fa-solid fa-arrow-right ml-1"></i></button>\
+            </div>\
+          </div>\
+        </div>\
+      `;\
+    \}\
+\
+    function submitAnswer(selectedIndex, btn) \{\
+      const q = quizData[currentQuizIndex];\
+      const feedback = document.getElementById('quiz-feedback');\
+      \
+      // \uc0\u20840 \u12508 \u12479 \u12531 \u12434 \u28961 \u21177 \u21270 \
+      document.querySelectorAll('#quiz-choices button').forEach(b => b.disabled = true);\
+      \
+      if (selectedIndex === q.correct) \{\
+        btn.classList.add('border-emerald-500', 'bg-emerald-950/20', 'text-emerald-300');\
+        btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-400";\
+        score++;\
+      \} else \{\
+        btn.classList.add('border-rose-500', 'bg-rose-950/20', 'text-rose-300');\
+        btn.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-400";\
+        \
+        // \uc0\u27491 \u35299 \u12398 \u12508 \u12479 \u12531 \u12434 \u12495 \u12452 \u12521 \u12452 \u12488 \
+        const correctBtn = document.querySelectorAll('#quiz-choices button')[q.correct];\
+        correctBtn.classList.add('border-emerald-500/50', 'text-emerald-400');\
+      \}\
+\
+      feedback.classList.remove('hidden');\
+    \}\
+\
+    function nextQuestion() \{\
+      currentQuizIndex++;\
+      renderQuiz();\
+    \}\
+  </script>\
+</body>\
+</html>}
